@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html>
+<head><title>Job Management</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><div class="container">
+<h1>Job Posting Management</h1>
+{% if message %}<p>{{ message }}</p>{% endif %}
+<form method="POST">
+<label>Company</label>
+<select name="company_id" required>
+{% for company in companies %}
+<option value="{{ company.company_id }}">{{ company.company_name }}</option>
+{% endfor %}
+</select>
+<label>Job Title</label><input name="job_title" required>
+<label>Job Description</label><textarea name="job_description"></textarea>
+<label>Package (e.g. 6 LPA)</label><input name="package">
+<label>Job Location</label><input name="job_location">
+<label>Application Deadline</label><input type="date" name="deadline">
+<button type="submit">Post Job</button>
+</form>
+<h2>Posted Jobs</h2>
+{% for job in jobs %}
+<hr>
+<h3>{{ job.job_title }}</h3>
+<p>Company: {{ job.company_name }}</p>
+<p>Package: {{ job.package or 'Not specified' }}</p>
+<p>Location: {{ job.job_location or 'Not specified' }}</p>
+<p>Deadline: {{ job.deadline or 'Not specified' }}</p>
+{% else %}<p>No jobs posted yet.</p>{% endfor %}
+<a href="/admin">Back to Admin Dashboard</a>
+</div></body></html>

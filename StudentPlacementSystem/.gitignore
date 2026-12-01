@@ -1,0 +1,12 @@
+﻿venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+app_before*.py
+*backup*.css
+Untitled.java

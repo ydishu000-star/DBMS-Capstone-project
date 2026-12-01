@@ -1,0 +1,16 @@
+﻿<!DOCTYPE html>
+<html>
+<head><title>Companies</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><div class="container">
+<h1>Company Management</h1>
+{% if message %}<p>{{ message }}</p>{% endif %}
+<form method="POST">
+<label>Company Name</label><input name="company_name" required>
+<button type="submit">Add Company</button>
+</form>
+<h2>Registered Companies</h2>
+{% for company in companies %}
+<p>{{ company.company_id }} - {{ company.company_name }}</p>
+{% else %}<p>No companies added yet.</p>{% endfor %}
+<a href="/admin">Back to Admin Dashboard</a>
+</div></body></html>

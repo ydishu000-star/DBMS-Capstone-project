@@ -1,0 +1,14 @@
+﻿<!DOCTYPE html>
+<html>
+<head><title>Admin Dashboard</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><div class="container">
+<h1>Placement Admin Panel</h1>
+<h2>Welcome, {{ session.admin_username }}!</h2>
+<p>Total Students: <strong>{{ students }}</strong></p>
+<p>Total Companies: <strong>{{ companies }}</strong></p>
+<p>Total Job Postings: <strong>{{ jobs }}</strong></p>
+<hr>
+<p><a href="/admin/companies">Manage Companies</a></p>
+<p><a href="/admin/jobs">Manage Job Postings</a></p>
+<p><a href="/admin/logout">Logout</a></p>
+</div></body></html>

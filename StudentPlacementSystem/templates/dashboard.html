@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, {{ student.student_name }}!</h1>
+        <p>Your Student Placement Dashboard</p>
+
+        <hr>
+
+        <h2>Student Details</h2>
+
+        <p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
+        <p><strong>Name:</strong> {{ student.student_name }}</p>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Phone:</strong> {{ student.phone or 'Not provided' }}</p>
+        <p><strong>Gender:</strong> {{ student.gender or 'Not provided' }}</p>
+        <p><strong>Department:</strong> {{ student.department_name or student.department_id }}</p>
+        <p><strong>Graduation Year:</strong> {{ student.graduation_year }}</p>
+        <p><strong>Semester:</strong> {{ student.semester or 'Not provided' }}</p>
+        <p><strong>CGPA:</strong> {{ student.cgpa }}</p>
+        <p><strong>Active Backlogs:</strong> {{ student.active_backlogs }}</p>
+
+        <hr>
+
+        <a href="/logout">
+            <button type="button">Logout</button>
+        </a>
+    </div>
+</body>
+</html>
